@@ -1,18 +1,17 @@
-const { defineConfig } = require('vitest/config');
-const path = require('path');
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import path from 'path';
 
-module.exports = defineConfig({
-    test: {
-        environment: 'node',
-        include: ['src/__tests__/**/*.test.js'],
-        globals: true,
-        coverage: {
-            reporter: ['text'],
-        },
+export default defineConfig({
+    root: path.resolve(__dirname),
+    base: './',
+    plugins: [react()],
+    build: {
+        outDir: path.resolve(__dirname, 'dist'),
+        emptyOutDir: true,
     },
-    resolve: {
-        alias: {
-            electron: path.resolve(__dirname, 'src/__mocks__/electron.js'),
-        },
+    server: {
+        port: 5173,
+        strictPort: false,
     },
 });

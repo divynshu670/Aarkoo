@@ -1,0 +1,133 @@
+:root {
+    --background-transparent: transparent;
+    --text-color: #e5e5e7;
+    --border-color: rgba(255, 255, 255, 0.2);
+    --header-background: rgba(0, 0, 0, 0.8);
+    --main-content-background: rgba(0, 0, 0, 0.8);
+    --button-background: rgba(0, 0, 0, 0.5);
+    --button-border: rgba(255, 255, 255, 0.1);
+    --link-color: #007aff;
+    --placeholder-color: rgba(255, 255, 255, 0.4);
+    --input-background: rgba(0, 0, 0, 0.3);
+    --focus-border-color: #007aff;
+    --focus-box-shadow: rgba(0, 122, 255, 0.15);
+    --response-font-size: 18px;
+    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+/* Basic layout */
+html,
+body,
+#root {
+    height: 100%;
+    margin: 0;
+    background: transparent;
+}
+.app-window {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.header {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    background: var(--header-background);
+    color: var(--text-color);
+    gap: 12px;
+}
+.header-title {
+    font-weight: 600;
+    flex: 1;
+}
+.header-actions {
+    display: flex;
+    gap: 8px;
+}
+.main-content {
+    flex: 1;
+    padding: 16px;
+    overflow: auto;
+    background: var(--main-content-background);
+}
+.container {
+    max-width: 980px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Views shared */
+.settings-section,
+.advanced-section,
+.option-group {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+/* Assistant view */
+.response-container {
+    height: calc(100% - 60px);
+    overflow: auto;
+    padding: 12px;
+    background: transparent;
+    font-size: var(--response-font-size);
+    color: var(--text-color);
+}
+.text-input-container {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+.text-input-container input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--button-border);
+    background: var(--input-background);
+    color: var(--text-color);
+}
+.nav-button,
+.save-button,
+.start-button {
+    background: transparent;
+    border: 1px solid var(--button-border);
+    padding: 8px;
+    border-radius: 8px;
+    color: var(--text-color);
+    cursor: pointer;
+}
+.save-button.saved {
+    color: #4caf50;
+}
+
+/* Onboarding */
+.onboarding .content-wrapper {
+    padding: 28px;
+    max-width: 600px;
+    margin: 0 auto;
+    color: var(--text-color);
+}
+
+/* History */
+.sessions-list {
+    max-height: 60vh;
+    overflow: auto;
+}
+.session-item {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid var(--button-border);
+    margin-bottom: 8px;
+}
+
+/* Small helpers */
+.key {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-size: 11px;
+}

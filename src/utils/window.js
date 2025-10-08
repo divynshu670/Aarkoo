@@ -542,3 +542,15 @@ module.exports = {
     updateGlobalShortcuts,
     setupWindowIpcHandlers,
 };
+
+// inside createWindow() where you call loadURL / loadFile
+const isDev = process.env.NODE_ENV === 'development' || process.env.VITE_DEV_SERVER_URL;
+if (isDev) {
+    // Vite dev server address (start it with `npm run dev:renderer`)
+    const url = process.env.VITE_DEV_SERVER_URL || 'http://localhost:5173';
+    await mainWindow.loadURL(url);
+} else {
+    // Production: load the built renderer index.html from the asar/package
+    const indexPath = path.join(__dirname, '..', 'renderer', 'dist', 'index.html');
+    await mainWindow.loadFile(indexPath);
+}
